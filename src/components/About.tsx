@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { CheckCircle } from 'lucide-react';
+import { EASE_OUT } from '../lib/animation';
 
 const certs = [
   'Certified Personal Trainer',
@@ -11,7 +12,7 @@ const fadeInView = (direction: 'left' | 'right', delay = 0) => ({
   initial: { opacity: 0, x: direction === 'left' ? -60 : 60 },
   whileInView: { opacity: 1, x: 0 },
   viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.8, delay, ease: EASE_OUT },
 });
 
 export default function About() {

@@ -2,11 +2,12 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { ChevronRight, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { EASE_OUT } from '../lib/animation';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 40 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.7, delay, ease: EASE_OUT },
 });
 
 function CountUp({ end, suffix = '' }: { end: number; suffix?: string }) {
@@ -112,7 +113,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, x: 60, scale: 0.95 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.9, delay: 0.3, ease: EASE_OUT }}
             className="hero-image-container"
             style={{ position: 'relative' }}
           >
